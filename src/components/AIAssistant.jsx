@@ -5,6 +5,7 @@ import {
   CheckCircle2, HelpCircle, Layers, ExternalLink, HardDrive, Lock
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterIcon } from './SocialIcons';
+import Toast from './Toast';
 
 export default function AIAssistant() {
   const [activeTab, setActiveTab] = useState('search');
@@ -42,6 +43,8 @@ export default function AIAssistant() {
     slack: false,
     notion: true
   });
+    const [toast, setToast] = useState({ message: '', isVisible: false });
+
 
   const models = [
     { id: 'gemini-1.5', name: 'Gemini 1.5 Pro', provider: 'Google AI', badge: '2M Context', desc: 'Best for ultra-long context reasoning & multimodal analysis.' },
@@ -342,7 +345,7 @@ export default function AIAssistant() {
                     <span style={{ fontSize: '0.8rem', color: 'var(--text-dim)' }}>Generated on {searchReport.date} • {searchReport.sourcesCount} verified web sources</span>
                   </div>
                   <button
-                    onClick={() => alert('Exporting report as markdown file...')}
+                    onClick={() => setToast({ message: 'Exporting report as markdown...', isVisible: true })}
                     style={{ padding: '0.4rem 1rem', borderRadius: 'var(--radius-full)', background: 'rgba(255,255,255,0.08)', color: '#fff', border: '1px solid var(--border-glass)', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                   >
                     <FileText size={14} /> Export Markdown
@@ -544,7 +547,7 @@ export default function AIAssistant() {
                   Multi-Document File Context (Active Space)
                 </h4>
                 <button
-                  onClick={() => alert('Triggering file upload dialog...')}
+                  onClick={() => setToast({ message: 'File upload dialog triggered...', isVisible: true })}
                   style={{ padding: '0.4rem 0.9rem', borderRadius: 'var(--radius-full)', background: 'var(--gradient-primary)', color: '#fff', border: 'none', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                 >
                   <Plus size={14} /> Upload Documents
@@ -604,7 +607,7 @@ export default function AIAssistant() {
               {isPagePublished && (
                 <div style={{ marginTop: '1.2rem', padding: '1rem', background: 'rgba(5,6,10,0.8)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--accent-emerald)', fontSize: '0.85rem', color: 'var(--accent-emerald)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span>Public URL: https://pages.afsah.dev/quantum-report-2026</span>
-                  <a href="#" onClick={(e) => { e.preventDefault(); alert('Opening public page view...'); }} style={{ color: '#fff', textDecoration: 'underline' }}>View Page</a>
+                  <a href="#" onClick={(e) => { e.preventDefault(); setToast({ message: 'Opening public page view...', isVisible: true }); }} style={{ color: '#fff', textDecoration: 'underline' }}>View Page</a>
                 </div>
               )}
             </div>
@@ -692,6 +695,12 @@ export default function AIAssistant() {
         )}
 
       </div>
+          {/* Toast Notification */}
+      <Toast
+        message={toast.message}
+        isVisible={toast.isVisible}
+        onClose={() => setToast({ message: '', isVisible: false })}
+      />
     </section>
   );
 }
